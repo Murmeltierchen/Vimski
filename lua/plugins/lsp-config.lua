@@ -103,6 +103,7 @@ return {
 							"posix",
 							"pspell",
 							"readline",
+							"random",
 							"redis",
 							"Reflection",
 							"session",
