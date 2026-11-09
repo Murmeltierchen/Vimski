@@ -141,15 +141,52 @@ return {
 			vim.lsp.enable("ts_ls")
 			vim.lsp.enable("intelephense")
 
-			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
-			vim.keymap.set("n", "<leader>d", vim.lsp.buf.definition, {})
-			vim.keymap.set("n", "<leader>r", vim.lsp.buf.references, {})
+			local builtin = require("telescope.builtin")
 
+			vim.keymap.set("n", "K", vim.lsp.buf.hover, {})
+			vim.keymap.set("n", "<leader>i", builtin.lsp_implementations, { desc = "Show implementations" })
+
+			vim.keymap.set("n", "<C-d>", function()
+				local clients = vim.lsp.get_clients({ bufnr = 0, method = "textDocument/definition" })
+				if #clients == 0 then
+					return
+				end
+
+				local params = vim.lsp.util.make_position_params(0, clients[1].offset_encoding)
+
+				vim.lsp.buf_request(0, "textDocument/definition", params, function(err, result, ctx, config)
+					if err or not result or vim.tbl_isempty(result) then
+						builtin.lsp_references({ include_declaration = false })
+						return
+					end
+
+					local locations = vim.islist(result) and result or { result }
+					local current_uri = vim.uri_from_bufnr(0)
+					local current_line = vim.api.nvim_win_get_cursor(0)[1] - 1
+
+					if #locations == 1 then
+						local loc = locations[1]
+						local target_uri = loc.uri or loc.targetUri
+						local target_range = loc.targetSelectionRange or loc.range or loc.targetRange
+
+						if target_uri == current_uri and target_range.start.line == current_line then
+							builtin.lsp_references({ include_declaration = false })
+							return
+						end
+
+						local client = vim.lsp.get_client_by_id(ctx.client_id)
+						local encoding = client and client.offset_encoding or "utf-16"
+						vim.lsp.util.show_document(loc, encoding, { focus = true })
+					else
+						builtin.lsp_definitions()
+					end
+				end)
+			end, { desc = "Go to Definition or References" })
+
+			vim.keymap.set({ "n", "v" }, "<leader>pa", vim.lsp.buf.code_action, { desc = "Code Actions" })
 			vim.keymap.set("n", "<leader>pd", vim.lsp.buf.declaration, { desc = "Go to Declaration" })
 			vim.keymap.set("n", "<leader>pt", vim.lsp.buf.type_definition, { desc = "Go to Type Definition" })
-			vim.keymap.set("n", "<leader>pi", vim.lsp.buf.implementation, { desc = "Go to Implementation" })
-			vim.keymap.set("n", "<leader>pr", vim.lsp.buf.rename, { desc = "Rename (Intelephense Premium)" })
-			vim.keymap.set({ "n", "v" }, "<leader>pa", vim.lsp.buf.code_action, { desc = "Code Actions" })
+			vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename" })
 
 			vim.api.nvim_set_hl(0, "LspInlayHint", {
 				fg = "#5e6c79",
