@@ -11,6 +11,10 @@ A custom Neovim config
 - [ImageMagick](https://github.com/ImageMagick/ImageMagick)
 - [Tree-sitter CLI](https://www.npmjs.com/package/tree-sitter-cli)
 
+### Optional (Language Support)
+
+- [rustup](https://rustup.rs/) _(Rust)_
+
 ## Installation
 
 ### Linux/Mac
@@ -18,6 +22,21 @@ A custom Neovim config
 ```sh
 git clone --depth 1 git@github.com:Murmeltierchen/vimski.git ~/.config/nvim
 nvim
+```
+
+### Rust Setup (Optional)
+
+`rust-analyzer` is intentionally managed via `rustup` instead of Mason so it always matches the active project
+toolchain:
+
+```sh
+rustup component add rust-analyzer
+```
+
+#### Faster test runner (optional, automatically picked up by `rustaceanvim`):
+
+```sh
+cargo install cargo-nextest --locked
 ```
 
 ## Custom Commands
@@ -81,11 +100,11 @@ Default bind for `Leader`: `Space`
 - `Leader` - Show all `Leader` keybinds
 - `Leader -> Leader` - Open selection for files in buffer
 - `Leader -> b` - Toggle git blame
+- `Leader -> ca` - Show code actions
 - `Leader -> h` - Show hovered git changes
 - `Leader -> ha` - Show all git changes
 - `Leader -> i` - Go to implementation
 - `Leader -> n` - Hide marking after search
-- `Leader -> pa` - Show code actions
 - `Leader -> pd` - Go to declaration
 - `Leader -> ph` - Toggle inlay hints
 - `Leader -> pt` - Go to type definition

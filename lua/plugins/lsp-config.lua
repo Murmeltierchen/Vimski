@@ -11,6 +11,7 @@ return {
 		lazy = false,
 		opts = {
 			ensure_installed = {
+				"codelldb",
 				"eslint_d",
 				"prettierd",
 				"stylua",
@@ -25,6 +26,7 @@ return {
 			ensure_installed = {
 				"html",
 				"lua_ls",
+				"taplo",
 				"ts_ls",
 				"intelephense",
 			},
@@ -176,7 +178,7 @@ return {
 				end)
 			end, { desc = "Go to Definition or References" })
 
-			vim.keymap.set({ "n", "v" }, "<leader>pa", vim.lsp.buf.code_action, { desc = "Code Actions" })
+			vim.keymap.set({ "n", "v" }, "<leader>ca", vim.lsp.buf.code_action, { desc = "Code Actions" })
 			vim.keymap.set("n", "<leader>pd", vim.lsp.buf.declaration, { desc = "Go to Declaration" })
 			vim.keymap.set("n", "<leader>pt", vim.lsp.buf.type_definition, { desc = "Go to Type Definition" })
 			vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, { desc = "Rename" })
