@@ -9,7 +9,7 @@ return {
 				border = "curved",
 			},
 			hide_numbers = false,
-            shade_terminals = false,
+			shade_terminals = false,
 			start_in_insert = false,
 			auto_scroll = false,
 		})
