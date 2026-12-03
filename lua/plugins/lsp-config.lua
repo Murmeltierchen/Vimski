@@ -11,11 +11,7 @@ return {
 		lazy = false,
 		opts = {
 			ensure_installed = {
-				"delve",
 				"eslint_d",
-				"gofumpt",
-				"goimports-reviser",
-				"golangci-lint",
 				"prettierd",
 				"stylua",
 			},
@@ -27,7 +23,6 @@ return {
 		opts = {
 			auto_install = true,
 			ensure_installed = {
-				"gopls",
 				"html",
 				"lua_ls",
 				"ts_ls",
@@ -42,7 +37,6 @@ return {
 			local capabilities = require("blink.cmp").get_lsp_capabilities()
 			local ok, intelephenseKey = pcall(require, "secrets.intelephense-licence")
 
-			vim.lsp.config("gopls", { capabilities = capabilities })
 			vim.lsp.config("html", { capabilities = capabilities })
 			vim.lsp.config("lua_ls", { capabilities = capabilities })
 			vim.lsp.config("ts_ls", { capabilities = capabilities })
@@ -135,7 +129,6 @@ return {
 				},
 			})
 
-			vim.lsp.enable("gopls")
 			vim.lsp.enable("html")
 			vim.lsp.enable("lua_ls")
 			vim.lsp.enable("ts_ls")

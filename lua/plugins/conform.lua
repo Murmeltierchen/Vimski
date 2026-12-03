@@ -3,7 +3,6 @@ return {
 	opts = {
 		formatters_by_ft = {
 			css = { "prettierd" },
-			go = { "goimports-reviser", "gofumpt" },
 			graphql = { "prettierd" },
 			html = { "prettierd" },
 			javascript = { "prettierd" },

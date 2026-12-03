@@ -10,7 +10,6 @@ A custom Neovim config
 - [tmux](https://github.com/tmux/tmux)
 - [ImageMagick](https://github.com/ImageMagick/ImageMagick)
 - [Tree-sitter CLI](https://www.npmjs.com/package/tree-sitter-cli)
-- [Go](https://go.dev/)
 
 ## Installation
 
